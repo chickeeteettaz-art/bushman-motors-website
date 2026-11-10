@@ -8,8 +8,6 @@ import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import {
-  faHouse,
-  faCar,
   faArrowRight,
   faArrowLeft,
   faEnvelope,
@@ -18,9 +16,7 @@ import {
   faCheck,
   faPaperPlane,
   faComments,
-  faClock,
   faShieldHalved,
-  faHandshake,
 } from "@fortawesome/free-solid-svg-icons";
 
 import {
