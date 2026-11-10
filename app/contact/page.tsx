@@ -3,10 +3,70 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 
-const WHATSAPP_NUMBER = "27785488233"; 
-// Replace with your dealership WhatsApp number.
-// Format: 27 followed by the number, without + or spaces.
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+
+import {
+  faHouse,
+  faCar,
+  faArrowRight,
+  faArrowLeft,
+  faEnvelope,
+  faLocationDot,
+  faPhone,
+  faCheck,
+  faPaperPlane,
+  faComments,
+  faClock,
+  faShieldHalved,
+  faHandshake,
+} from "@fortawesome/free-solid-svg-icons";
+
+import {
+  faWhatsapp,
+  faFacebookF,
+  faInstagram,
+  faTiktok,
+} from "@fortawesome/free-brands-svg-icons";
+
+// ============================================
+// BUSINESS CONTACT DETAILS
+// ============================================
+
+const WHATSAPP_NUMBER = "27785488233";
+
+const EMAIL_ADDRESS = "info@bushmanmotors.co.za";
+
+// Replace these placeholder URLs with the actual
+// Bushman Motors social media profile URLs.
+
+const SOCIAL_LINKS = [
+  {
+    name: "Facebook",
+    url: "https://www.facebook.com/",
+    icon: faFacebookF,
+  },
+  {
+    name: "Instagram",
+    url: "https://www.instagram.com/",
+    icon: faInstagram,
+  },
+  {
+    name: "TikTok",
+    url: "https://www.tiktok.com/",
+    icon: faTiktok,
+  },
+  {
+    name: "WhatsApp",
+    url: `https://wa.me/${WHATSAPP_NUMBER}`,
+    icon: faWhatsapp,
+  },
+];
+
+// ============================================
+// CONTACT PAGE
+// ============================================
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -27,6 +87,10 @@ export default function ContactPage() {
     whatsappMessage
   )}`;
 
+  // ==========================================
+  // FORM HANDLING
+  // ==========================================
+
   const handleChange = (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
@@ -42,7 +106,7 @@ export default function ContactPage() {
     e.preventDefault();
     setErrors("");
 
-    if (WHATSAPP_NUMBER.includes("X")) {
+    if (!WHATSAPP_NUMBER || WHATSAPP_NUMBER.includes("X")) {
       setErrors(
         "Please configure the dealership WhatsApp number before submitting enquiries."
       );
@@ -72,52 +136,235 @@ Thank you.
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
+  // ==========================================
+  // REUSABLE SOCIAL LINKS
+  // ==========================================
+
   return (
-    <main className="min-h-screen bg-[#080706] text-white">
+    <main className="min-h-screen overflow-hidden bg-[#080706] text-white">
 
-      {/* PAGE HEADER */}
-      <section className="relative overflow-hidden border-b border-[#d6a83e]/30 bg-[#100c07] px-6 py-20 lg:px-10">
+      {/* =====================================
+          TOP NAVIGATION
+      ====================================== */}
 
-        <div className="absolute right-0 top-0 h-80 w-80 rounded-full bg-[#d6a83e]/10 blur-[120px]" />
+      <header className="sticky top-0 z-50 border-b border-[#d6a83e]/30 bg-[#080706]/95 shadow-lg backdrop-blur-xl">
+
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8 lg:px-12">
+
+          {/* COMPANY LOGO */}
+
+          <Link href="/" className="flex shrink-0 items-center gap-3">
+
+            <Image
+              src="/bushman-motors-logo.png"
+              alt="Bushman Motors Logo"
+              width={58}
+              height={58}
+              className="h-12 w-12 object-contain"
+            />
+
+            <div>
+              <p className="text-sm font-black uppercase tracking-wider text-white sm:text-base">
+                BUSHMAN <span className="text-[#d6b15c]">MOTORS</span>
+              </p>
+
+              <p className="text-[8px] font-bold uppercase tracking-[0.3em] text-gray-500">
+                Quality | Trust | Performance
+              </p>
+            </div>
+
+          </Link>
+
+          {/* DESKTOP NAVIGATION */}
+
+          <nav className="hidden items-center gap-8 md:flex">
+
+            <Link
+              href="/"
+              className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gray-300 transition hover:text-[#e9bd55]"
+            >
+              
+              Home
+            </Link>
+
+            <Link
+              href="/#vehicles"
+              className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gray-300 transition hover:text-[#e9bd55]"
+            >
+              
+              Vehicles
+            </Link>
+
+            <Link
+              href="/about"
+              className="text-xs font-bold uppercase tracking-wider text-gray-300 transition hover:text-[#e9bd55]"
+            >
+              About Us
+            </Link>
+
+            <Link
+              href="/contact"
+              aria-current="page"
+              className="border-b-2 border-[#d6a83e] py-2 text-xs font-black uppercase tracking-wider text-[#e9bd55]"
+            >
+              Contact Us
+            </Link>
+
+          </nav>
+
+          {/* BACK TO HOME */}
+
+          <Link
+            href="/"
+            className="flex shrink-0 items-center gap-2 rounded-md border border-[#d6a83e] bg-[#d6a83e]/10 px-3 py-3 text-[10px] font-black uppercase tracking-wider text-[#e9bd55] transition hover:bg-[#d6a83e] hover:text-black sm:px-5"
+          >
+            <FontAwesomeIcon icon={faArrowLeft} />
+            <span className="hidden sm:inline">Back to Home</span>
+            <span className="sm:hidden">Home</span>
+          </Link>
+
+        </div>
+
+        {/* MOBILE NAVIGATION */}
+
+        <div className="flex justify-center gap-8 border-t border-white/5 px-4 py-3 md:hidden">
+
+          <Link
+            href="/"
+            className="text-[10px] font-bold uppercase tracking-wider text-gray-400 hover:text-[#e9bd55]"
+          >
+            Home
+          </Link>
+
+          <Link
+            href="/about"
+            className="text-[10px] font-bold uppercase tracking-wider text-gray-400 hover:text-[#e9bd55]"
+          >
+            About
+          </Link>
+
+          <Link
+            href="/#vehicles"
+            className="text-[10px] font-bold uppercase tracking-wider text-gray-400 hover:text-[#e9bd55]"
+          >
+            Vehicles
+          </Link>
+
+          <Link
+            href="/contact"
+            className="text-[10px] font-bold uppercase tracking-wider text-[#e9bd55]"
+          >
+            Contact
+          </Link>
+
+        </div>
+
+      </header>
+
+
+      {/* =====================================
+          CONTACT PAGE HERO
+      ====================================== */}
+
+      <section className="relative overflow-hidden border-b border-[#d6a83e]/30 bg-[#100c07] px-6 py-20 lg:px-12 lg:py-28">
+
+        <div className="absolute -right-20 -top-20 h-96 w-96 rounded-full bg-[#d6a83e]/10 blur-[120px]" />
+
+        <div className="absolute -bottom-40 -left-20 h-96 w-96 rounded-full bg-[#d6a83e]/5 blur-[120px]" />
 
         <div className="relative mx-auto max-w-7xl">
 
-          <p className="text-xs font-bold uppercase tracking-[0.4em] text-[#d6a83e]">
-            We Are Here To Help
-          </p>
+          {/* BREADCRUMB */}
 
-          <h1 className="mt-5 text-4xl font-black uppercase sm:text-6xl">
-            Get In <span className="gold-text">Touch.</span>
-          </h1>
+          <div className="mb-10 flex items-center gap-3 text-xs font-bold uppercase tracking-widest">
 
-          <p className="mt-6 max-w-2xl leading-8 text-gray-400">
-            Have questions about a vehicle? Interested in purchasing your
-            next car? Our team at Bushman Motors is ready to assist you.
-            Reach out to us through WhatsApp or send us an enquiry.
-          </p>
+            <Link
+              href="/"
+              className="text-gray-500 transition hover:text-[#e9bd55]"
+            >
+              Home
+            </Link>
 
-          <div className="mt-8 flex items-center gap-3 text-xs font-bold uppercase tracking-widest text-[#e9bd55]">
-            <a href="/" className="hover:text-white">Home</a>
-            <span>/</span>
-            <span className="text-gray-400">Contact Us</span>
+            <span className="text-[#d6a83e]">/</span>
+
+            <span className="text-[#e9bd55]">
+              Contact Us
+            </span>
+
+          </div>
+
+          <div className="max-w-3xl">
+
+            <div className="flex items-center gap-4">
+
+              <div className="h-14 w-1 bg-gradient-to-b from-[#f5d77f] to-[#a87517]" />
+
+              <div>
+
+                <p className="text-xs font-bold uppercase tracking-[0.4em] text-[#d6a83e]">
+                  We Are Here To Help
+                </p>
+
+                <h1 className="mt-3 text-4xl font-black uppercase sm:text-6xl lg:text-7xl">
+                  Get In <span className="gold-text">Touch.</span>
+                </h1>
+
+              </div>
+
+            </div>
+
+            <p className="mt-8 max-w-2xl text-base leading-8 text-gray-400 sm:text-lg">
+              Have questions about a vehicle? Interested in purchasing
+              your next car? Our team at Bushman Motors is ready to
+              assist you. Reach out to us through WhatsApp or send
+              us an enquiry.
+            </p>
+
+            <div className="mt-9 flex flex-wrap gap-4">
+
+              <a
+                href={whatsappLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 rounded-md bg-[#25D366] px-7 py-4 text-xs font-black uppercase tracking-wider text-black transition hover:-translate-y-1 hover:bg-[#1ebe5d]"
+              >
+                <FontAwesomeIcon icon={faWhatsapp} className="text-xl" />
+                Chat With Us
+              </a>
+
+              <a
+                href="#contact-form"
+                className="flex items-center gap-3 rounded-md border border-[#d6a83e] px-7 py-4 text-xs font-bold uppercase tracking-wider text-[#e9bd55] transition hover:bg-[#d6a83e] hover:text-black"
+              >
+                Send An Enquiry
+                <FontAwesomeIcon icon={faArrowRight} />
+              </a>
+
+            </div>
+
           </div>
 
         </div>
+
       </section>
 
-      {/* WHATSAPP CONTACT CENTRE */}
-      <section className="px-6 py-20 lg:px-10">
+
+      {/* =====================================
+          WHATSAPP CONTACT CENTRE
+      ====================================== */}
+
+      <section className="px-6 py-20 lg:px-12 lg:py-24">
 
         <div className="mx-auto max-w-7xl">
 
           <div className="relative overflow-hidden rounded-2xl border border-[#d6a83e]/40 bg-gradient-to-br from-[#211909] via-[#120f09] to-[#080706] p-8 shadow-[0_15px_50px_rgba(214,168,62,0.08)] md:p-14">
 
-            {/* BACKGROUND EFFECT */}
             <div className="absolute -right-20 -top-20 h-80 w-80 rounded-full bg-[#d6a83e]/10 blur-[100px]" />
 
-            <div className="relative z-10 grid items-center gap-10 md:grid-cols-2">
+            <div className="relative z-10 grid items-center gap-12 md:grid-cols-2">
 
-              {/* WHATSAPP TEXT */}
+              {/* WHATSAPP INTRODUCTION */}
+
               <div>
 
                 <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-green-500/30 bg-green-500/10 px-5 py-3">
@@ -131,10 +378,13 @@ Thank you.
                 </div>
 
                 <h2 className="text-3xl font-black uppercase leading-tight sm:text-4xl">
+
                   Let's Talk About
+
                   <span className="block text-[#e9bd55]">
                     Your Next Vehicle.
                   </span>
+
                 </h2>
 
                 <p className="mt-6 max-w-lg leading-8 text-gray-400">
@@ -143,56 +393,45 @@ Thank you.
                   specifications or arrange a viewing.
                 </p>
 
-                <div className="mt-8 space-y-4">
+                <div className="mt-8 space-y-5">
 
-                  <div className="flex items-center gap-4">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#d6a83e]/30 bg-black text-[#e9bd55]">
-                      ✓
-                    </span>
+                  {[
+                    "Direct communication with the dealership",
+                    "Ask questions about vehicle availability",
+                    "Request assistance with your purchase",
+                  ].map((item) => (
 
-                    <p className="text-sm text-gray-300">
-                      Direct communication with the dealership
-                    </p>
-                  </div>
+                    <div key={item} className="flex items-center gap-4">
 
-                  <div className="flex items-center gap-4">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#d6a83e]/30 bg-black text-[#e9bd55]">
-                      ✓
-                    </span>
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#d6a83e]/30 bg-black text-[#e9bd55]">
+                        <FontAwesomeIcon icon={faCheck} />
+                      </span>
 
-                    <p className="text-sm text-gray-300">
-                      Ask questions about vehicle availability
-                    </p>
-                  </div>
+                      <p className="text-sm text-gray-300">
+                        {item}
+                      </p>
 
-                  <div className="flex items-center gap-4">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#d6a83e]/30 bg-black text-[#e9bd55]">
-                      ✓
-                    </span>
+                    </div>
 
-                    <p className="text-sm text-gray-300">
-                      Request assistance with your purchase
-                    </p>
-                  </div>
+                  ))}
 
                 </div>
 
               </div>
 
+
               {/* WHATSAPP CTA CARD */}
+
               <div className="flex justify-center">
 
                 <div className="w-full max-w-sm rounded-2xl border border-[#d6a83e]/30 bg-black/70 p-8 text-center shadow-2xl">
 
                   <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full border border-green-500/30 bg-green-500/10">
 
-                    <svg
-                      viewBox="0 0 24 24"
-                      className="h-12 w-12 fill-green-500"
-                      aria-hidden="true"
-                    >
-                      <path d="M20.52 3.48A11.84 11.84 0 0 0 12.04 0C5.5 0 .18 5.32.18 11.86c0 2.09.55 4.13 1.59 5.93L0 24l6.37-1.67a11.87 11.87 0 0 0 5.67 1.44h.01c6.54 0 11.86-5.32 11.86-11.86 0-3.17-1.23-6.15-3.39-8.43ZM12.05 21.75a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.78.99 1.01-3.69-.24-.38a9.84 9.84 0 0 1-1.51-5.22c0-5.48 4.46-9.94 9.94-9.94 2.65 0 5.14 1.03 7.01 2.91a9.88 9.88 0 0 1 2.91 7.03c0 5.48-4.46 9.94-9.95 9.94Zm5.45-7.44c-.3-.15-1.77-.87-2.04-.97-.28-.1-.48-.15-.68.15-.2.3-.78.97-.96 1.17-.18.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.49-.89-.8-1.49-1.78-1.67-2.08-.18-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.68-1.63-.93-2.23-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.02-1.05 2.49 0 1.48 1.07 2.91 1.22 3.11.15.2 2.1 3.2 5.08 4.49.71.31 1.26.5 1.69.64.71.22 1.36.19 1.87.11.57-.09 1.77-.73 2.02-1.43.25-.7.25-1.3.18-1.43-.08-.13-.28-.2-.58-.35Z" />
-                    </svg>
+                    <FontAwesomeIcon
+                      icon={faWhatsapp}
+                      className="text-5xl text-[#25D366]"
+                    />
 
                   </div>
 
@@ -211,7 +450,7 @@ Thank you.
                     rel="noopener noreferrer"
                     className="mt-8 flex w-full items-center justify-center gap-3 rounded-lg bg-[#25D366] px-6 py-4 font-black uppercase tracking-wider text-black transition hover:-translate-y-1 hover:bg-[#1ebe5d] hover:shadow-lg hover:shadow-green-500/20"
                   >
-                    <span className="text-xl">☏</span>
+                    <FontAwesomeIcon icon={faWhatsapp} className="text-xl" />
                     Chat On WhatsApp
                   </a>
 
@@ -220,20 +459,31 @@ Thank you.
                   </p>
 
                 </div>
+
               </div>
 
             </div>
+
           </div>
 
         </div>
+
       </section>
 
-      {/* CONTACT FORM */}
-      <section className="border-y border-[#d6a83e]/20 bg-[#100d08] px-6 py-24 lg:px-10">
+
+      {/* =====================================
+          CONTACT FORM
+      ====================================== */}
+
+      <section
+        id="contact-form"
+        className="scroll-mt-32 border-y border-[#d6a83e]/20 bg-[#100d08] px-6 py-24 lg:px-12"
+      >
 
         <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-2">
 
           {/* FORM INTRODUCTION */}
+
           <div>
 
             <p className="text-xs font-bold uppercase tracking-[0.35em] text-[#d6a83e]">
@@ -241,10 +491,13 @@ Thank you.
             </p>
 
             <h2 className="mt-5 text-4xl font-black uppercase leading-tight sm:text-5xl">
+
               We'd Love To
+
               <span className="block gold-text">
                 Hear From You.
               </span>
+
             </h2>
 
             <p className="mt-7 max-w-lg leading-8 text-gray-400">
@@ -253,78 +506,176 @@ Thank you.
               already prepared as a message to Bushman Motors.
             </p>
 
-            <div className="mt-10 space-y-6">
+            {/* CONTACT INFORMATION */}
+
+            <div className="mt-10 space-y-7">
+
+              {/* EMAIL */}
 
               <div className="flex items-start gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-[#d6a83e]/30 bg-[#1b160c] text-xl text-[#e9bd55]">
-                  ✉
+
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-[#d6a83e]/30 bg-[#1b160c] text-[#e9bd55]">
+
+                  <FontAwesomeIcon icon={faEnvelope} className="text-lg" />
+
                 </div>
 
                 <div>
+
                   <h4 className="font-bold text-white">
                     Email Us
                   </h4>
-                  <p className="mt-2 text-sm text-gray-400">
-                    info@bushmanmotors.co.za
-                  </p>
+
+                  <a
+                    href={`mailto:${EMAIL_ADDRESS}`}
+                    className="mt-2 block text-sm text-gray-400 transition hover:text-[#e9bd55]"
+                  >
+                    {EMAIL_ADDRESS}
+                  </a>
+
                 </div>
+
               </div>
 
+
+              {/* LOCATION */}
+
               <div className="flex items-start gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-[#d6a83e]/30 bg-[#1b160c] text-xl text-[#e9bd55]">
-                  ◉
+
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-[#d6a83e]/30 bg-[#1b160c] text-[#e9bd55]">
+
+                  <FontAwesomeIcon icon={faLocationDot} className="text-lg" />
+
                 </div>
 
                 <div>
+
                   <h4 className="font-bold text-white">
                     Our Location
                   </h4>
+
                   <p className="mt-2 text-sm text-gray-400">
                     South Africa
                   </p>
+
                 </div>
+
               </div>
 
+
+              {/* WHATSAPP */}
+
               <div className="flex items-start gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-[#d6a83e]/30 bg-[#1b160c] text-xl text-[#e9bd55]">
-                  ◷
+
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-[#d6a83e]/30 bg-[#1b160c] text-[#e9bd55]">
+
+                  <FontAwesomeIcon icon={faPhone} className="text-lg" />
+
                 </div>
 
                 <div>
+
+                  <h4 className="font-bold text-white">
+                    WhatsApp Enquiries
+                  </h4>
+
+                  <a
+                    href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 block text-sm text-gray-400 transition hover:text-[#e9bd55]"
+                  >
+                    Contact Bushman Motors
+                  </a>
+
+                </div>
+
+              </div>
+
+
+              {/* CONTACT PREFERENCE */}
+
+              <div className="flex items-start gap-4">
+
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-[#d6a83e]/30 bg-[#1b160c] text-[#e9bd55]">
+
+                  <FontAwesomeIcon icon={faComments} className="text-lg" />
+
+                </div>
+
+                <div>
+
                   <h4 className="font-bold text-white">
                     Contact Preference
                   </h4>
+
                   <p className="mt-2 text-sm text-gray-400">
                     Send us your enquiry through WhatsApp.
                   </p>
+
                 </div>
+
               </div>
 
             </div>
+
+
+            {/* TRUST MESSAGE */}
+
+            <div className="mt-12 flex items-center gap-4 border-l-2 border-[#d6a83e] bg-[#17130c] p-5">
+
+              <FontAwesomeIcon
+                icon={faShieldHalved}
+                className="text-2xl text-[#e9bd55]"
+              />
+
+              <p className="text-xs leading-6 text-gray-400">
+                At Bushman Motors, we value honesty, transparency
+                and lasting relationships with our clients.
+              </p>
+
+            </div>
+
           </div>
 
-          {/* FORM */}
+
+          {/* CONTACT FORM CARD */}
+
           <div className="rounded-xl border border-[#d6a83e]/25 bg-[#17130c] p-6 shadow-2xl md:p-9">
 
             <div className="mb-8 border-b border-[#d6a83e]/20 pb-5">
-              <h3 className="text-2xl font-black uppercase">
-                Contact Form
-              </h3>
+
+              <div className="flex items-center gap-3">
+
+                <FontAwesomeIcon
+                  icon={faPaperPlane}
+                  className="text-xl text-[#e9bd55]"
+                />
+
+                <h3 className="text-2xl font-black uppercase">
+                  Contact Form
+                </h3>
+
+              </div>
 
               <p className="mt-2 text-xs text-gray-500">
                 Complete the fields below to send your enquiry.
               </p>
+
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-5">
 
-              {/* NAME */}
+              {/* FULL NAME */}
+
               <div>
-                <label className="form-label">
+
+                <label htmlFor="fullName" className="form-label">
                   Full Name *
                 </label>
 
                 <input
+                  id="fullName"
                   type="text"
                   name="fullName"
                   value={formData.fullName}
@@ -333,17 +684,22 @@ Thank you.
                   placeholder="Enter your full name"
                   className="form-input"
                 />
+
               </div>
 
+
               {/* EMAIL AND PHONE */}
+
               <div className="grid gap-5 sm:grid-cols-2">
 
                 <div>
-                  <label className="form-label">
+
+                  <label htmlFor="email" className="form-label">
                     Email Address *
                   </label>
 
                   <input
+                    id="email"
                     type="email"
                     name="email"
                     value={formData.email}
@@ -352,14 +708,17 @@ Thank you.
                     placeholder="example@email.com"
                     className="form-input"
                   />
+
                 </div>
 
                 <div>
-                  <label className="form-label">
+
+                  <label htmlFor="phone" className="form-label">
                     Phone Number *
                   </label>
 
                   <input
+                    id="phone"
                     type="tel"
                     name="phone"
                     value={formData.phone}
@@ -368,17 +727,22 @@ Thank you.
                     placeholder="Your contact number"
                     className="form-input"
                   />
+
                 </div>
 
               </div>
 
-              {/* SUBJECT */}
+
+              {/* ENQUIRY TYPE */}
+
               <div>
-                <label className="form-label">
+
+                <label htmlFor="subject" className="form-label">
                   Enquiry Type *
                 </label>
 
                 <select
+                  id="subject"
                   name="subject"
                   value={formData.subject}
                   onChange={handleChange}
@@ -390,18 +754,25 @@ Thank you.
                   <option>Vehicle Pricing</option>
                   <option>Vehicle Finance</option>
                   <option>Vehicle Trade-In</option>
+                  <option>Corporate Lift Club</option>
+                  <option>Car Rental</option>
                   <option>General Enquiry</option>
                   <option>Other</option>
                 </select>
+
               </div>
 
+
               {/* VEHICLE */}
+
               <div>
-                <label className="form-label">
+
+                <label htmlFor="vehicle" className="form-label">
                   Vehicle of Interest
                 </label>
 
                 <input
+                  id="vehicle"
                   type="text"
                   name="vehicle"
                   value={formData.vehicle}
@@ -409,15 +780,20 @@ Thank you.
                   placeholder="e.g. Toyota Fortuner, BMW 320d..."
                   className="form-input"
                 />
+
               </div>
 
+
               {/* MESSAGE */}
+
               <div>
-                <label className="form-label">
+
+                <label htmlFor="message" className="form-label">
                   Your Message *
                 </label>
 
                 <textarea
+                  id="message"
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
@@ -426,21 +802,34 @@ Thank you.
                   placeholder="Tell us how we can assist you..."
                   className="form-input resize-none"
                 />
+
               </div>
 
-              {/* ERRORS */}
+
+              {/* ERROR MESSAGE */}
+
               {errors && (
+
                 <p className="rounded-lg border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-400">
                   {errors}
                 </p>
+
               )}
 
-              {/* SUBMIT */}
+
+              {/* SUBMIT BUTTON */}
+
               <button
                 type="submit"
                 className="flex w-full items-center justify-center gap-3 rounded-lg bg-gradient-to-r from-[#f1cc69] to-[#b68120] px-6 py-4 font-black uppercase tracking-wider text-black transition hover:-translate-y-1 hover:shadow-lg hover:shadow-[#d6a83e]/20"
               >
-                Send Enquiry Through WhatsApp →
+
+                <FontAwesomeIcon icon={faWhatsapp} className="text-xl" />
+
+                Send Enquiry Through WhatsApp
+
+                <FontAwesomeIcon icon={faArrowRight} />
+
               </button>
 
               <p className="text-center text-[11px] leading-5 text-gray-500">
@@ -452,29 +841,269 @@ Thank you.
             </form>
 
           </div>
+
         </div>
-      </section>
-
-      {/* BOTTOM CTA */}
-      <section className="bg-[#080706] px-6 py-16 text-center">
-
-        <Image
-          src="/bushman-motors-logo.png"
-          alt="Bushman Motors"
-          width={110}
-          height={110}
-          className="mx-auto rounded-full"
-        />
-
-        <h2 className="mt-6 text-2xl font-black uppercase">
-          BUSHMAN <span className="gold-text">MOTORS</span>
-        </h2>
-
-        <p className="mt-3 text-xs font-bold tracking-[0.3em] text-[#d6a83e]">
-          QUALITY | TRUST | PERFORMANCE
-        </p>
 
       </section>
+
+
+      {/* =====================================
+          SOCIAL MEDIA SECTION
+      ====================================== */}
+
+      <section className="relative overflow-hidden border-b border-[#d6a83e]/20 bg-gradient-to-br from-[#17120a] to-[#080706] px-6 py-20 lg:px-12">
+
+        <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[#d6a83e]/10 blur-[110px]" />
+
+        <div className="relative mx-auto max-w-5xl text-center">
+
+          <div className="mb-6 flex items-center justify-center gap-4">
+
+            <span className="h-px w-12 bg-[#d6a83e]" />
+
+            <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-[#d6b15c]">
+              Stay Connected
+            </span>
+
+            <span className="h-px w-12 bg-[#d6a83e]" />
+
+          </div>
+
+          <h2 className="text-3xl font-black uppercase sm:text-5xl">
+
+            Follow Our
+
+            <span className="block gold-text">
+              Journey.
+            </span>
+
+          </h2>
+
+          <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-gray-400">
+            Connect with Bushman Motors on social media to keep up
+            with our latest vehicles, company updates and automotive
+            opportunities.
+          </p>
+
+
+          {/* SOCIAL MEDIA ICONS */}
+
+          <div className="mt-12 flex flex-wrap items-center justify-center gap-5">
+
+            {SOCIAL_LINKS.map((social) => (
+
+              <a
+                key={social.name}
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Visit Bushman Motors on ${social.name}`}
+                title={social.name}
+                className="group flex h-16 w-16 items-center justify-center rounded-xl border border-[#d6a83e]/30 bg-[#17130c] text-[#d6b15c] shadow-lg transition duration-300 hover:-translate-y-2 hover:border-[#e9bd55] hover:bg-[#d6a83e] hover:text-black hover:shadow-[0_10px_30px_rgba(214,168,62,0.15)]"
+              >
+
+                <FontAwesomeIcon
+                  icon={social.icon}
+                  className="text-2xl transition group-hover:scale-110"
+                />
+
+              </a>
+
+            ))}
+
+          </div>
+
+          <div className="mt-8 flex flex-wrap justify-center gap-x-7 gap-y-3">
+
+            {SOCIAL_LINKS.map((social) => (
+
+              <span
+                key={social.name}
+                className="text-[10px] font-bold uppercase tracking-widest text-gray-500"
+              >
+                {social.name}
+              </span>
+
+            ))}
+
+          </div>
+
+          <div className="mx-auto mt-12 h-px max-w-xs bg-gradient-to-r from-transparent via-[#d6a83e]/50 to-transparent" />
+
+          <p className="mt-8 text-xs font-bold uppercase tracking-[0.3em] text-[#d6b15c]">
+            Quality | Trust | Performance
+          </p>
+
+        </div>
+
+      </section>
+
+
+      {/* =====================================
+          BOTTOM BRAND SECTION
+      ====================================== */}
+
+      <footer className="border-t border-[#c9a044]/20 bg-[#080706] px-6 py-12 lg:px-12">
+
+        <div className="mx-auto max-w-7xl">
+
+          <div className="grid gap-10 md:grid-cols-3">
+
+            {/* COMPANY BRANDING */}
+
+            <div>
+
+              <Link href="/" className="inline-flex items-center gap-3">
+
+                <Image
+                  src="/bushman-motors-logo.png"
+                  alt="Bushman Motors"
+                  width={65}
+                  height={65}
+                  className="h-14 w-14 object-contain"
+                />
+
+                <div>
+
+                  <h3 className="text-sm font-black uppercase tracking-wider">
+                    BUSHMAN <span className="text-[#d6b15c]">MOTORS</span>
+                  </h3>
+
+                  <p className="mt-1 text-[8px] font-bold uppercase tracking-[0.25em] text-gray-500">
+                    Quality | Trust | Performance
+                  </p>
+
+                </div>
+
+              </Link>
+
+              <p className="mt-6 max-w-xs text-xs leading-7 text-gray-500">
+                Built on hard work. Driven by trust. Growing across Africa.
+                Your trusted connection to quality vehicles and automotive
+                services.
+              </p>
+
+            </div>
+
+
+            {/* QUICK LINKS */}
+
+            <div>
+
+              <h4 className="text-xs font-black uppercase tracking-[0.3em] text-[#d6b15c]">
+                Quick Links
+              </h4>
+
+              <div className="mt-6 space-y-4">
+
+                <Link
+                  href="/"
+                  className="block text-xs text-gray-400 transition hover:text-[#e9bd55]"
+                >
+                  Home
+                </Link>
+
+                <Link
+                  href="/#vehicles"
+                  className="block text-xs text-gray-400 transition hover:text-[#e9bd55]"
+                >
+                  Browse Vehicles
+                </Link>
+
+                <Link
+                  href="/about"
+                  className="block text-xs text-gray-400 transition hover:text-[#e9bd55]"
+                >
+                  About Us
+                </Link>
+
+                <Link
+                  href="/contact"
+                  className="block text-xs text-[#e9bd55]"
+                >
+                  Contact Us
+                </Link>
+
+              </div>
+
+            </div>
+
+
+            {/* CONTACT AND SOCIAL */}
+
+            <div>
+
+              <h4 className="text-xs font-black uppercase tracking-[0.3em] text-[#d6b15c]">
+                Connect With Us
+              </h4>
+
+              <a
+                href={`mailto:${EMAIL_ADDRESS}`}
+                className="mt-6 flex items-center gap-3 text-xs text-gray-400 transition hover:text-[#e9bd55]"
+              >
+                <FontAwesomeIcon
+                  icon={faEnvelope}
+                  className="text-[#d6b15c]"
+                />
+                {EMAIL_ADDRESS}
+              </a>
+
+              <a
+                href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 flex items-center gap-3 text-xs text-gray-400 transition hover:text-[#e9bd55]"
+              >
+                <FontAwesomeIcon
+                  icon={faWhatsapp}
+                  className="text-[#25D366]"
+                />
+                WhatsApp Enquiries
+              </a>
+
+              <div className="mt-7 flex gap-3">
+
+                {SOCIAL_LINKS.map((social) => (
+
+                  <a
+                    key={social.name}
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.name}
+                    className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#d6a83e]/30 text-[#d6b15c] transition hover:bg-[#d6a83e] hover:text-black"
+                  >
+
+                    <FontAwesomeIcon icon={social.icon} />
+
+                  </a>
+
+                ))}
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          {/* COPYRIGHT */}
+
+          <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-7 text-center sm:flex-row sm:text-left">
+
+            <p className="text-[10px] tracking-wider text-gray-600">
+              © 2026 BUSHMAN MOTORS. ALL RIGHTS RESERVED.
+            </p>
+
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#d6a83e]">
+              Built On Hard Work. Driven By Trust.
+            </p>
+
+          </div>
+
+        </div>
+
+      </footer>
 
     </main>
   );

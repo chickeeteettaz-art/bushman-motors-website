@@ -601,38 +601,65 @@ export default function AboutPage() {
             </div>
 
             {/* AFRICAN CONNECTIONS IMAGE PLACEHOLDER */}
-            <div className="relative overflow-hidden rounded-xl border border-[#c9a044]/30 bg-[#17130c]">
+            
+{/* AFRICAN CONNECTIONS IMAGE */}
+<div className="group relative overflow-hidden rounded-xl border border-[#c9a044]/30 bg-[#17130c]">
 
-              <div className="relative flex min-h-[350px] items-center justify-center sm:min-h-[460px]">
+  <div className="relative min-h-[350px] sm:min-h-[460px]">
 
-                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(201,160,68,0.15),transparent_70%)]" />
+    <Image
+      src="/bushman-defender.png"
+      alt="Bushman Motors Land Rover Defender representing African cross-border vehicle trade"
+      fill
+      sizes="(max-width: 1024px) 100vw, 50vw"
+      className="object-cover object-center transition duration-700 group-hover:scale-105"
+    />
 
-                <div className="relative z-10 text-center">
+    {/* Dark overlay */}
+    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
 
-                  <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full border border-[#d6a83e]/50 bg-black/50">
+    {/* Image caption */}
+    <div className="absolute bottom-0 left-0 z-10 p-6 sm:p-8">
 
-                    <FontAwesomeIcon
-                      icon={faGlobe}
-                      className="h-12 w-12 text-[#d6b15c]"
-                    />
+      <div className="mb-4 flex items-center gap-3">
+        <FontAwesomeIcon
+          icon={faGlobe}
+          className="h-5 w-5 text-[#e9bd55]"
+        />
 
-                  </div>
+        <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#e9bd55]">
+          Beyond Borders
+        </span>
+      </div>
 
-                  <p className="mt-6 text-xs font-bold uppercase tracking-[0.3em] text-[#d6b15c]">
-                    African Motor Trade
-                  </p>
+      <h3 className="text-2xl font-black uppercase text-white sm:text-3xl">
+        African Motor Trade
+      </h3>
 
-                  <p className="mt-3 text-xs text-gray-500">
-                    Replace with cross-border transport photograph
-                  </p>
+      <p className="mt-3 max-w-md text-sm leading-7 text-gray-300">
+        Connecting people, vehicles and opportunities across
+        Southern and East Africa.
+      </p>
 
-                </div>
+      <div className="mt-5 flex flex-wrap gap-2">
+        {["Zambia", "Botswana", "Tanzania"].map((country) => (
+          <span
+            key={country}
+            className="rounded-full border border-[#d6a83e]/50 bg-black/50 px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-[#e9bd55]"
+          >
+            {country}
+          </span>
+        ))}
+      </div>
 
-              </div>
+    </div>
 
-              <div className="absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-transparent via-[#d6a83e] to-transparent" />
+    {/* Gold bottom accent */}
+    <div className="absolute bottom-0 left-0 z-20 h-1 w-full bg-gradient-to-r from-transparent via-[#d6a83e] to-transparent" />
 
-            </div>
+  </div>
+</div>
+
 
           </div>
 
