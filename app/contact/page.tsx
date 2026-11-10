@@ -550,7 +550,7 @@ Thank you.
                   </h4>
 
                   <p className="mt-2 text-sm text-gray-400">
-                    South Africa
+                    2 De la Rey Road, Sandton, Gauteng, 2191, South Africa
                   </p>
 
                 </div>
@@ -580,7 +580,7 @@ Thank you.
                     rel="noopener noreferrer"
                     className="mt-2 block text-sm text-gray-400 transition hover:text-[#e9bd55]"
                   >
-                    Contact Bushman Motors
+                    +27 65 524 1086
                   </a>
 
                 </div>
