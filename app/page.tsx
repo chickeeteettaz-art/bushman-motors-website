@@ -76,7 +76,7 @@ export default function Home() {
       <header className="sticky top-0 z-50 border-b border-[#b58b32]/30 bg-[#080808]/95 backdrop-blur-md">
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3 lg:px-10">
 
-          <a href="#" className="flex items-center gap-3">
+          <a href="/" className="flex items-center gap-3">
             <Image
               src="/bushman-motors-logo.png"
               alt="Bushman Motors"
@@ -96,7 +96,7 @@ export default function Home() {
           </a>
 
           <div className="hidden items-center gap-9 text-sm font-semibold text-gray-300 md:flex">
-            <a href="#home" className="transition hover:text-[#e9bd55]">
+            <a href="/" className="transition hover:text-[#e9bd55]">
               Home
             </a>
             <a href="#vehicles" className="transition hover:text-[#e9bd55]">
