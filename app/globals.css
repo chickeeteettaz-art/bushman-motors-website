@@ -24,3 +24,46 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* CONTACT PAGE */
+
+.form-label {
+  display: block;
+  margin-bottom: 10px;
+  color: #e9bd55;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.form-input {
+  width: 100%;
+  border: 1px solid rgba(214, 168, 62, 0.2);
+  border-radius: 6px;
+  background: #0b0907;
+  padding: 14px 16px;
+  color: white;
+  font-size: 13px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.form-input::placeholder {
+  color: #666;
+}
+
+.form-input:focus {
+  border-color: #d6a83e;
+  box-shadow: 0 0 0 3px rgba(214, 168, 62, 0.1);
+}
+
+.form-input option {
+  background: #17130c;
+  color: white;
+}
+
+.form-input:focus-visible {
+  outline: 1px solid #d6a83e;
+  outline-offset: 2px;
+}
