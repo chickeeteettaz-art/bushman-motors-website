@@ -66,6 +66,30 @@ const marketplaces = [
     label: "Visit AutoTrader",
     logo: "/auto_trader_logo.jpg",
   },
+  {
+    name: "Weelee",
+    description:
+      "Find your next vehicle from one of South Africa's largest car marketplaces.",
+    url: "https://weelee.co.za/",
+    label: "Visit Weelee",
+    logo: "/weelee_logo.jpg",
+  },
+  {
+    name: "Auto Pedegree",
+    description:
+      "Find your next vehicle from one of South Africa's largest car marketplaces.",
+    url: "https://www.autopedigree.co.za/",
+    label: "Visit Auto Pedegree",
+    logo: "/auto_pedegree_logo.jpg",
+  },
+  {
+    name: "Group 1 Automotive",
+    description:
+      "Find your next vehicle from one of South Africa's largest car marketplaces.",
+    url: "https://www.group1cars.co.za/cars-for-sale-midrand/",
+    label: "Visit Group 1 Automotive",
+    logo: "/group_one.png",
+  },
 ];
 
 export default function Home() {
