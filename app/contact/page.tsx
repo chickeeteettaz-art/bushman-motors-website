@@ -34,9 +34,9 @@ import {
 // BUSINESS CONTACT DETAILS
 // ============================================
 
-const WHATSAPP_NUMBER = "27785488233";
+const WHATSAPP_NUMBER = "27655241086";
 
-const EMAIL_ADDRESS = "info@bushmanmotors.co.za";
+const EMAIL_ADDRESS = "bushmanenterprises@icloud.com";
 
 // Replace these placeholder URLs with the actual
 // Bushman Motors social media profile URLs.
@@ -44,18 +44,13 @@ const EMAIL_ADDRESS = "info@bushmanmotors.co.za";
 const SOCIAL_LINKS = [
   {
     name: "Facebook",
-    url: "https://www.facebook.com/",
+    url: "https://www.facebook.com/profile.php?id=61590325216101",
     icon: faFacebookF,
   },
   {
     name: "Instagram",
-    url: "https://www.instagram.com/",
+    url: "https://www.instagram.com/bushmanmotors?ig_mid=767E172B-800F-4546-9E6F-20A3D51E37B3&utm_source=igweb",
     icon: faInstagram,
-  },
-  {
-    name: "TikTok",
-    url: "https://www.tiktok.com/",
-    icon: faTiktok,
   },
   {
     name: "WhatsApp",
