@@ -1,5 +1,7 @@
-
+"use client"
+import { useState } from "react";
 import Image from "next/image";
+
 import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
@@ -9,16 +11,17 @@ import {
   faUsers,
   faShieldHalved,
   faChartLine,
-  faHouse,
-  faCar,
-  faArrowLeft,
   faGlobe,
-  faClock,
-  faLocationDot,
-  faCompass,
   faBullseye,
   faEye,
+  faBars,
+  faXmark,
+  faHouse,
+  faCar,
+  faStore,
+  faCircleInfo,
   faEnvelope,
+  faArrowRight,
 } from "@fortawesome/free-solid-svg-icons";
 
 // ============================================
@@ -99,6 +102,10 @@ const milestones = [
 // ============================================
 
 function FounderPlaceholder() {
+
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const closeMenu = () => setMenuOpen(false);
   return (
     <div className="relative flex min-h-[440px] w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-[#c9a044]/40 bg-gradient-to-br from-[#292114] via-[#17130c] to-[#080706]">
 
@@ -156,6 +163,10 @@ function FounderPlaceholder() {
 // ============================================
 
 export default function AboutPage() {
+
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const closeMenu = () => setMenuOpen(false);
   return (
     <main className="min-h-screen overflow-hidden bg-[#080706] text-white">
 
@@ -164,52 +175,148 @@ export default function AboutPage() {
       ====================================== */}
 
       <header className="sticky top-0 z-50 border-b border-[#b58b32]/30 bg-[#080808]/95 backdrop-blur-md">
-        <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3 lg:px-10">
+      <nav className="relative mx-auto flex max-w-7xl items-center justify-between px-6 py-3 lg:px-10">
 
-          <a href="/" className="flex items-center gap-3">
-            <Image
-              src="/bushman-motors-logo.png"
-              alt="Bushman Motors"
-              width={85}
-              height={85}
-              className="h-16 w-16 rounded-full object-cover"
-              priority
-            />
-            <div>
-              <h1 className="text-xl font-black tracking-wider text-[#e9bd55]">
-                BUSHMAN
-              </h1>
-              <p className="text-xs font-bold tracking-[0.35em] text-white">
-                MOTORS
-              </p>
-            </div>
-          </a>
+        {/* LOGO */}
+        <Link href="/" onClick={closeMenu} className="flex items-center gap-3">
+          <Image
+            src="/bushman-motors-logo.png"
+            alt="Bushman Motors"
+            width={85}
+            height={85}
+            className="h-16 w-16 rounded-full object-cover"
+            priority
+          />
 
-          <div className="hidden items-center gap-9 text-sm font-semibold text-gray-300 md:flex">
-            <a href="/" className="transition hover:text-[#e9bd55]">
-              Home
-            </a>
-            <a href="#vehicles" className="transition hover:text-[#e9bd55]">
-              Our Vehicles
-            </a>
-            <a href="#marketplaces" className="transition hover:text-[#e9bd55]">
-              Car Marketplaces
-            </a>
-            <a href="/about" className="transition hover:text-[#e9bd55]">
-              About Us
-            </a>
-            <a href="/contact" className="transition hover:text-[#e9bd55]">
-              Contact
-            </a>
+          <div>
+            <h1 className="text-xl font-black tracking-wider text-[#e9bd55]">
+              BUSHMAN
+            </h1>
+            <p className="text-xs font-bold tracking-[0.35em] text-white">
+              MOTORS
+            </p>
           </div>
+        </Link>
 
-          <a
-            href="#vehicles"
-            className="rounded-md border border-[#d6a83e] px-5 py-2.5 text-sm font-bold text-[#e9bd55] transition hover:bg-[#d6a83e] hover:text-black"
+        {/* DESKTOP NAVIGATION */}
+        <div className="hidden items-center gap-9 text-sm font-semibold text-gray-300 md:flex">
+
+          <Link href="/" className="transition hover:text-[#e9bd55]">
+            Home
+          </Link>
+
+          <Link href="/#vehicles" className="transition hover:text-[#e9bd55]">
+            Our Vehicles
+          </Link>
+
+          <Link href="/#marketplaces" className="transition hover:text-[#e9bd55]">
+            Car Marketplaces
+          </Link>
+
+          <Link href="/about" className="transition hover:text-[#e9bd55]">
+            About Us
+          </Link>
+
+          <Link href="/contact" className="transition hover:text-[#e9bd55]">
+            Contact
+          </Link>
+        </div>
+
+        {/* DESKTOP CTA */}
+        <Link
+          href="/#vehicles"
+          className="hidden rounded-md border border-[#d6a83e] px-5 py-2.5 text-sm font-bold text-[#e9bd55] transition hover:bg-[#d6a83e] hover:text-black md:block"
+        >
+          Find a Car
+        </Link>
+
+        {/* MOBILE HAMBURGER BUTTON */}
+        <button
+          type="button"
+          onClick={() => setMenuOpen(!menuOpen)}
+          className="flex h-11 w-11 items-center justify-center rounded-md border border-[#d6a83e]/60 text-[#e9bd55] transition hover:bg-[#d6a83e] hover:text-black md:hidden"
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
+        >
+          <FontAwesomeIcon
+            icon={menuOpen ? faXmark : faBars}
+            className="text-xl"
+          />
+        </button>
+
+        {/* MOBILE MENU */}
+        {menuOpen && (
+          <div
+            id="mobile-navigation"
+            className="absolute left-0 right-0 top-full border-t border-[#d6a83e]/30 bg-[#080808] shadow-2xl md:hidden"
           >
-            Find a Car
-          </a>
-        </nav>
+            <div className="flex flex-col px-6 py-5">
+
+              <Link
+                href="/"
+                onClick={closeMenu}
+                className="flex items-center gap-4 border-b border-white/10 py-4 text-sm font-semibold text-gray-200 transition hover:text-[#e9bd55]"
+              >
+                <FontAwesomeIcon icon={faHouse} className="w-5 text-[#d6a83e]" />
+                Home
+              </Link>
+
+              <Link
+                href="/#vehicles"
+                onClick={closeMenu}
+                className="flex items-center gap-4 border-b border-white/10 py-4 text-sm font-semibold text-gray-200 transition hover:text-[#e9bd55]"
+              >
+                <FontAwesomeIcon icon={faCar} className="w-5 text-[#d6a83e]" />
+                Our Vehicles
+              </Link>
+
+              <Link
+                href="/#marketplaces"
+                onClick={closeMenu}
+                className="flex items-center gap-4 border-b border-white/10 py-4 text-sm font-semibold text-gray-200 transition hover:text-[#e9bd55]"
+              >
+                <FontAwesomeIcon icon={faStore} className="w-5 text-[#d6a83e]" />
+                Car Marketplaces
+              </Link>
+
+              <Link
+                href="/about"
+                onClick={closeMenu}
+                className="flex items-center gap-4 border-b border-white/10 py-4 text-sm font-semibold text-gray-200 transition hover:text-[#e9bd55]"
+              >
+                <FontAwesomeIcon icon={faCircleInfo} className="w-5 text-[#d6a83e]" />
+                About Us
+              </Link>
+
+              <Link
+                href="/contact"
+                onClick={closeMenu}
+                className="flex items-center gap-4 border-b border-white/10 py-4 text-sm font-semibold text-gray-200 transition hover:text-[#e9bd55]"
+              >
+                <FontAwesomeIcon icon={faEnvelope} className="w-5 text-[#d6a83e]" />
+                Contact Us
+              </Link>
+
+              {/* MOBILE CTA */}
+              <Link
+                href="/#vehicles"
+                onClick={closeMenu}
+                className="mt-5 flex items-center justify-center gap-3 rounded-md bg-gradient-to-r from-[#d6a83e] to-[#f0cf78] px-5 py-3 text-sm font-black text-black transition hover:brightness-110"
+              >
+                Find a Car
+                <FontAwesomeIcon icon={faArrowRight} />
+              </Link>
+
+              <p className="mt-5 text-center text-[10px] font-bold tracking-[0.25em] text-gray-500">
+                QUALITY | TRUST | PERFORMANCE
+              </p>
+
+            </div>
+          </div>
+        )}
+
+      </nav>
       </header>
 
 
