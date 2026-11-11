@@ -21,8 +21,10 @@ import {
   faStore,
   faCircleInfo,
   faEnvelope,
+  faTools,
   faArrowRight,
 } from "@fortawesome/free-solid-svg-icons";
+
 
 // ============================================
 // COMPANY VALUES
@@ -212,6 +214,9 @@ export default function AboutPage() {
           <Link href="/#marketplaces" className="transition hover:text-[#e9bd55]">
             Car Marketplaces
           </Link>
+          <Link href="/parts" className="transition hover:text-[#e9bd55]">
+            Parts Enquiry
+          </Link>
 
           <Link href="/about" className="transition hover:text-[#e9bd55]">
             About Us
@@ -279,7 +284,17 @@ export default function AboutPage() {
                 <FontAwesomeIcon icon={faStore} className="w-5 text-[#d6a83e]" />
                 Car Marketplaces
               </Link>
-
+              <Link
+                href="/parts"
+                onClick={closeMenu}
+                className="flex items-center gap-4 border-b border-white/10 py-4 text-sm font-semibold text-gray-200 transition hover:text-[#e9bd55]"
+              >
+                <FontAwesomeIcon
+                  icon={faTools}
+                  className="w-5 text-[#d6a83e]"
+                />
+                Parts Enquiry
+              </Link>
               <Link
                 href="/about"
                 onClick={closeMenu}

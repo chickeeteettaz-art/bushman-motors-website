@@ -383,9 +383,6 @@ export default function CorporateLiftClub() {
           ))}
 
         </div>
-
-        
-
       </div>
     </section>
   );

@@ -15,6 +15,7 @@ import {
   faCheck,
   faPaperPlane,
   faComments,
+  faTools,
   faShieldHalved,
   faBars,
   faXmark,
@@ -188,6 +189,10 @@ Thank you.
             Car Marketplaces
           </Link>
 
+          <Link href="/parts" className="transition hover:text-[#e9bd55]">
+            Parts Enquiry
+          </Link>
+
           <Link href="/about" className="transition hover:text-[#e9bd55]">
             About Us
           </Link>
@@ -253,6 +258,18 @@ Thank you.
               >
                 <FontAwesomeIcon icon={faStore} className="w-5 text-[#d6a83e]" />
                 Car Marketplaces
+              </Link>
+
+              <Link
+                href="/parts"
+                onClick={closeMenu}
+                className="flex items-center gap-4 border-b border-white/10 py-4 text-sm font-semibold text-gray-200 transition hover:text-[#e9bd55]"
+              >
+                <FontAwesomeIcon
+                  icon={faTools}
+                  className="w-5 text-[#d6a83e]"
+                />
+                Parts Enquiry
               </Link>
 
               <Link
