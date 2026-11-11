@@ -185,7 +185,7 @@ export default function Home() {
         </a>
 
         <a
-          href="#about"
+          href="/about"
           className="rounded-md border border-[#d6a83e] px-8 py-4 font-bold uppercase tracking-wide text-[#e9bd55] transition hover:bg-[#d6a83e] hover:text-black"
         >
           About Us
