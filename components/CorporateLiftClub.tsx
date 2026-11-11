@@ -1,7 +1,7 @@
 
 import Image from "next/image";
 
-const WHATSAPP_NUMBER = "27XXXXXXXXX"; // Replace with dealership number
+const WHATSAPP_NUMBER = "27655241086"; // Replace with dealership number
 
 const routes = [
   { destination: "Sandton", departure: "06:00 AM", origin: "Midrand" },
