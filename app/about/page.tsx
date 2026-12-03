@@ -207,7 +207,7 @@ export default function AboutPage() {
             Home
           </Link>
 
-          <Link href="/#vehicles" className="transition hover:text-[#e9bd55]">
+          <Link href="/vehicles" className="transition hover:text-[#e9bd55]">
             Our Vehicles
           </Link>
 
